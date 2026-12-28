@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One sheet, six boxes · Common nets of rectangular boxes</title>
+<meta name="description" content="Explore a paper net that folds into exactly six rectangular boxes. Read two proofs of a universal upper bound and download the Lean 4 projects.">
+<link rel="canonical" href="https://galenpickard.github.io/six-box-nets/">
+<meta property="og:url" content="https://galenpickard.github.io/six-box-nets/">
+<meta property="og:title" content="One sheet, six boxes">
+<meta property="og:description" content="Explore the folds in 3D, read the proofs and check the results in Lean 4.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 13 20 5 31 14 12 22Z' fill='%235bd2c7'/%3E%3Cpath d='M1 13 12 22 12 28 1 19Z' fill='%231a938f'/%3E%3Cpath d='M12 22 31 14 31 20 12 28Z' fill='%2307526e'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme:light dark;
+  --page:#f8f7f1; --ink:#16283a; --muted:#485d6a; --link:#06576d;
+  --accent:#0a706e; --rule:#c5d2d3; --dim:#526877; --on:#fff;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --page:#101b25; --ink:#f1f7f9; --muted:#b7cbd3; --link:#8ce2e7;
+    --accent:#75d7c0; --rule:#3a5362; --dim:#aec8d4; --on:#101b25;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--page); font:16px/1.5 system-ui,sans-serif }
+main { max-width:1120px; margin:auto; padding:clamp(32px,5vw,72px) clamp(22px,4.5vw,56px) 32px }
+h1,h2,p,figure { margin:0 }
+a { color:var(--link); text-decoration:none }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
+.hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(20px,4vw,60px) }
+h1 { font:400 clamp(52px,5.9vw,78px)/.99 Georgia,serif; letter-spacing:-.04em }
+h1 em { display:block; color:var(--accent) }
+.intro { max-width:38ch; margin:22px 0 23px; font-size:clamp(17px,1.55vw,20px); line-height:1.54; text-wrap:pretty }
+.open { display:inline-flex; align-items:center; gap:22px; padding:12px 18px 13px;
+  font-size:16px; font-weight:600; border-radius:7px; color:var(--on); background:var(--link) }
+.open svg { width:22px; height:20px }
+.open:hover { background:var(--accent) }
+figure svg { display:block; width:100%; height:auto; color:var(--dim) }
+figcaption { margin-top:10px; text-align:center; font-size:14px; color:var(--muted); text-wrap:balance }
+.files { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; column-gap:clamp(32px,5vw,72px); margin-top:clamp(42px,6vw,68px) }
+section { display:grid; grid-row:span 3; grid-template-rows:subgrid }
+h2 { font:400 29px/1.15 Georgia,serif; letter-spacing:-.02em; padding-bottom:13px; border-bottom:2px solid var(--accent) }
+.entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:17px; row-gap:4px;
+  align-content:start; padding:17px 0 19px; border-bottom:1px solid var(--rule) }
+.name { font-size:17px; line-height:1.35; font-weight:610; text-wrap:pretty }
+.kind { font-size:13px; font-weight:600; letter-spacing:.035em; white-space:nowrap }
+.kind b { font-size:17px; display:inline-block; text-align:right; width:14px; line-height:1; font-family:system-ui,sans-serif }
+.note { grid-column:1/-1; font-size:14px; color:var(--muted); text-wrap:pretty }
+.entry:hover .name, .entry:focus-visible .name { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px }
+footer { margin-top:27px; font-size:14px; color:var(--muted); text-wrap:pretty }
+footer p + p { margin-top:4px }
+@media (max-width:740px) {
+  main { max-width:540px; padding-top:30px }
+  .hero,.files { display:block }
+  h1 { font-size:clamp(41px,10.5vw,56px) }
+  h1 em { display:inline-block }
+  .intro { margin:15px 0 18px }
+  figure { margin-top:33px }
+  figcaption { margin-top:6px }
+  .files { margin-top:34px }
+  section { display:block }
+  section + section { margin-top:30px }
+  h2 { font-size:26px; padding-bottom:9px }
+  .entry { column-gap:11px; padding:14px 0 16px }
+}
+@media (forced-colors:active) {
+  .open { border:2px solid LinkText }
+  .art { forced-color-adjust:none }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div>
+    <h1>One sheet, <em>six boxes</em></h1>
+    <p class="intro">A sheet of 5,032 unit squares folds into exactly six different rectangular boxes. Is there a limit that holds for every sheet?</p>
+    <a class="open" href="six-box-explorer.html">Open the folding viewer
+      <svg aria-hidden="true" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10H21M14 3l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <figure>
+    <svg class="art" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="boxtitle boxdesc" viewBox="-34 -125 526 313">
+<title id="boxtitle">A 2 × 43 × 54 box, folded from the 5,032-square net</title>
+<desc id="boxdesc">Oblique view of the finished box. Blue and green bands meet at stepped seams across its faces. The three edge lengths are marked in grid units.</desc>
+<g transform="matrix(5.73516 -1.77743 0.00000 -5.29021 131.53994 143.29026)" stroke="#10344d" stroke-width=".16" stroke-linejoin="round" fill-rule="evenodd">
+<path fill="#10344d" d="M0 0H54V2H0Z"/>
+<path fill="#174e82" d="M11 0H12V2H11Z"/>
+<path fill="#165a83" d="M41 0H44V2H41Z"/>
+<path fill="#156684" d="M34 0H37V2H34Z"/>
+<path fill="#156684" d="M28 0H30V2H28Z"/>
+<path fill="#147385" d="M2 0H6V2H2Z"/>
+<path fill="#147385" d="M0 0H2V2H0Z"/>
+<path fill="#137f86" d="M26 0H28V2H26Z"/>
+<path fill="#137f86" d="M30 0H34V2H30Z"/>
+<path fill="#137f86" d="M37 0H38V2H37Z"/>
+<path fill="#218a8b" d="M44 0H50V2H44Z"/>
+<path fill="#218a8b" d="M38 0H41V2H38Z"/>
+<path fill="#359492" d="M12 0H17V2H12Z"/>
+<path fill="#359492" d="M6 0H11V2H6Z"/>
+<path fill="#499f99" d="M17 0H22V2H17Z"/>
+<path fill="#5da9a0" d="M50 0H54V2H50Z"/>
+<path fill="#72b3a7" d="M22 0H26V2H22Z"/>
+</g>
+<g transform="matrix(3.05907 3.33233 0.00000 -5.29021 0.00000 0.00000)" stroke="#10344d" stroke-width=".16" stroke-linejoin="round" fill-rule="evenodd">
+<path fill="#10344d" d="M0 0H43V2H0Z"/>
+<path fill="#133c6b" d="M6 0H10V1H12V2H8V1H6Z"/>
+<path fill="#115e6e" d="M36 0H40V1H42V2H38V1H36Z"/>
+<path fill="#115f6e" d="M40 0H43V2H42V1H40Z"/>
+<path fill="#11606e" d="M20 0H36V1H38V2H22V1H20Z"/>
+<path fill="#317d7a" d="M10 0H20V1H22V2H12V1H10Z"/>
+<path fill="#337e7b" d="M0 0H6V1H8V2H0Z"/>
+</g>
+<g transform="matrix(3.05907 3.33233 5.73516 -1.77743 0.00000 -10.58042)" stroke="#10344d" stroke-width=".16" stroke-linejoin="round" fill-rule="evenodd">
+<path fill="#10344d" d="M0 0H43V54H0Z"/>
+<path fill="#1d56a1" d="M0 2H1V3H5V4H7V5H11V6H13V8H17V9H21V10H23V11H27V12H29V13H33V14H35V16H32V15H30V14H28V13H26V12H22V11H20V10H16V9H12V8H10V6H6V5H2V4H0Z"/>
+<path fill="#1c5ea2" d="M10 0H15V1H19V2H21V3H25V4H27V5H31V6H33V8H37V9H41V10H43V12H42V11H40V10H36V9H32V8H30V6H26V5H22V4H18V3H16V2H12V1H10Z"/>
+<path fill="#1b6da3" d="M0 27H2V28H6V29H8V30H10V31H12V32H15V30H16V31H18V32H20V33H22V34H26V35H28V36H32V37H36V38H38V40H42V41H43V44H42V43H40V42H36V41H32V40H28V38H26V37H22V36H18V35H16V34H12V33H10V32H8V31H6V30H3V29H0Z"/>
+<path fill="#1b77a4" d="M0 50H1V51H5V52H7V53H11V54H1V53H0Z"/>
+<path fill="#1b78a4" d="M0 45H3V46H5V48H2V47H0Z"/>
+<path fill="#1a84a5" d="M0 18H1V19H5V20H7V21H11V22H13V24H17V25H21V26H23V27H27V28H29V29H33V30H36V31H38V32H40V33H42V34H43V37H42V36H38V35H36V34H32V33H30V32H28V31H26V30H23V32H22V31H20V30H18V29H16V28H12V27H10V26H6V25H2V24H0Z"/>
+<path fill="#1a84a5" d="M0 13H3V14H6V15H8V16H10V17H12V18H16V19H18V20H22V21H26V22H28V24H32V25H36V26H40V27H42V28H43V29H39V28H37V27H33V26H31V25H27V24H25V22H21V21H17V20H15V19H11V18H9V17H5V16H2V15H0Z"/>
+<path fill="#1991a6" d="M25 0H40V1H42V2H43V6H41V5H37V4H35V3H31V2H29V1H25Z"/>
+<path fill="#198fa6" d="M40 0H43V2H42V1H40Z"/>
+<path fill="#199ba7" d="M0 9H1V10H4V11H6V12H10V13H13V14H16V16H21V17H24V18H28V19H30V20H33V21H35V22H40V25H42V26H43V28H42V27H40V26H36V25H32V24H28V22H26V21H22V20H18V19H16V18H12V17H10V16H8V15H6V14H3V13H0Z"/>
+<path fill="#199ba7" d="M0 15H2V16H5V17H9V18H11V19H15V20H17V21H21V22H25V24H27V25H31V26H33V27H37V28H39V29H43V34H42V33H40V32H38V31H36V30H33V29H29V28H27V27H23V26H21V25H17V24H13V22H11V21H7V20H5V19H1V18H0Z"/>
+<path fill="#189da7" d="M23 30H26V31H28V32H30V33H32V34H36V35H38V36H42V37H43V38H41V37H37V36H35V35H31V34H29V33H25V32H23Z"/>
+<path fill="#20a8ab" d="M0 43H3V44H5V45H9V46H12V47H14V48H16V49H18V50H22V51H24V52H28V53H30V54H11V53H7V52H5V51H1V50H0V47H2V48H5V46H3V45H0Z"/>
+<path fill="#1da6aa" d="M0 53H1V54H0Z"/>
+<path fill="#2fb0b0" d="M0 29H3V30H6V31H8V32H10V33H12V34H16V35H18V36H22V37H26V38H28V40H32V41H36V42H40V43H42V44H43V50H42V49H39V48H34V46H31V45H28V44H24V43H22V42H19V41H17V40H12V37H10V36H6V35H4V34H0Z"/>
+<path fill="#30b0b0" d="M0 24H2V25H6V26H10V27H12V28H16V29H18V30H20V31H22V32H25V33H29V34H31V35H35V36H37V37H41V38H43V41H42V40H38V38H36V37H32V36H28V35H26V34H22V33H20V32H18V31H16V30H15V32H12V31H10V30H8V29H6V28H2V27H0Z"/>
+<path fill="#47bcb8" d="M3 0H10V1H12V2H16V3H18V4H22V5H26V6H30V8H32V9H36V10H40V11H42V12H43V16H40V15H38V14H36V13H34V12H30V11H28V10H24V9H22V6H17V5H15V4H12V3H10V2H6V1H3Z"/>
+<path fill="#46bbb8" d="M15 0H25V1H29V2H31V3H35V4H37V5H41V6H43V10H41V9H37V8H33V6H31V5H27V4H25V3H21V2H19V1H15Z"/>
+<path fill="#55c3bd" d="M0 0H3V1H6V2H10V3H12V4H15V5H17V6H22V9H24V10H28V11H30V12H34V13H36V14H38V15H40V16H43V22H41V21H37V20H35V19H31V18H29V17H25V16H22V15H20V14H18V13H16V12H12V11H10V10H6V9H2V8H0V4H2V5H6V6H10V8H12V9H16V10H20V11H22V12H26V13H28V14H30V15H32V16H35V14H33V13H29V12H27V11H23V10H21V9H17V8H13V6H11V5H7V4H5V3H1V2H0Z"/>
+<path fill="#6ed0c6" d="M0 34H4V35H6V36H10V37H12V40H17V41H19V42H22V43H24V44H28V45H31V46H34V48H39V49H42V50H43V54H41V53H37V52H35V51H31V50H29V49H25V48H22V47H20V46H18V45H16V44H12V43H10V42H6V41H2V40H0Z"/>
+<path fill="#7cd7cb" d="M0 40H2V41H6V42H10V43H12V44H16V45H18V46H20V47H22V48H25V49H29V50H31V51H35V52H37V53H41V54H30V53H28V52H24V51H22V50H18V49H16V48H14V47H12V46H9V45H5V44H3V43H0Z"/>
+<path fill="#94e3d3" d="M0 8H2V9H6V10H10V11H12V12H16V13H18V14H20V15H22V16H25V17H29V18H31V19H35V20H37V21H41V22H43V26H42V25H40V22H35V21H33V20H30V19H28V18H24V17H21V16H16V14H13V13H10V12H6V11H4V10H1V9H0Z"/>
+</g>
+<path d="M0.00 0.00L131.54 143.29L441.24 47.31L441.24 36.73L309.70 -106.56L0.00 -10.58ZM0.00 -10.58L131.54 132.71L441.24 36.73M131.54 132.71L131.54 143.29" fill="none" stroke="#11354c" stroke-linejoin="round" stroke-width="1.7"/>
+<path d="M-11.79 10.82L-20.63 18.94M119.75 154.11L110.91 162.23M-16.21 14.88L36.04 71.79M63.09 101.26L115.33 158.17M136.28 158.57L139.83 170.04M445.98 62.59L449.53 74.05M138.05 164.30L273.80 122.23M312.01 110.39L447.75 68.32M444.24 47.31L460.24 47.31M444.24 36.73L460.24 36.73M456.24 47.31L456.24 36.73" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<g fill="currentColor" text-anchor="middle" font-family="Georgia,serif" font-size="23">
+<text x="49.56" y="94.02">43</text>
+<text x="292.90" y="123.81">54</text>
+<text x="473.24" y="49.52">2</text>
+</g>
+</svg>
+    <figcaption>Colors trace the sheet from one end to the other.</figcaption>
+  </figure>
+</header>
+<div class="files">
+  <section aria-labelledby="papers">
+    <h2 id="papers">Papers</h2>
+    <a class="entry" href="How-many-boxes.pdf">
+      <span class="name">How many boxes can one sheet make?</span>
+      <span class="kind">PDF <b aria-hidden="true">↗</b></span>
+      <span class="note">An illustrated proof that the number is finite · 23 pages</span>
+    </a>
+    <a class="entry" href="A-uniform-bound-for-common-box-nets.pdf">
+      <span class="name">A uniform bound for common nets of rectangular boxes</span>
+      <span class="kind">PDF <b aria-hidden="true">↗</b></span>
+      <span class="note">A bound of 1,849,037,248 box shapes per sheet · 17 pages</span>
+    </a>
+  </section>
+  <section aria-labelledby="proofs">
+    <h2 id="proofs">Lean 4 proofs</h2>
+    <a class="entry" href="Lean-5032.zip" download>
+      <span class="name">The 5,032-square net</span>
+      <span class="kind">ZIP <b aria-hidden="true">↓</b></span>
+      <span class="note">Why this sheet folds into six box shapes and no others.</span>
+    </a>
+    <a class="entry" href="Uniform-bound-Lean.zip" download>
+      <span class="name">The uniform bound</span>
+      <span class="kind">ZIP <b aria-hidden="true">↓</b></span>
+      <span class="note">Both papers’ proofs, with build instructions and verification logs.</span>
+    </a>
+  </section>
+</div>
+<footer>
+  <p>The proofs concern final folds of connected polygonal sheets with fixed cuts. This work has had no external peer review.</p>
+  <p>Generated with GPT-Ada, the first model available through OpenAI Voyager.</p>
+</footer>
+</main>
+</body>
+</html>
