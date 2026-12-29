@@ -70,6 +70,24 @@ footer p + p { margin-top:4px }
   .open { border:2px solid LinkText }
   .art { forced-color-adjust:none }
 }
+.downloads { margin-top:clamp(30px,4vw,46px); border-block:1px solid var(--rule); padding:16px 0; position:relative }
+.bundle { display:inline-flex; align-items:baseline; gap:17px; font-size:18px; font-weight:610 }
+.bundle + .note { margin-top:4px; max-width:calc(100% - 165px) }
+.downloads summary { position:absolute; right:0; top:19px; color:var(--link); cursor:pointer; font-size:15px; font-weight:600; padding-block:10px }
+.downloads summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.downloads ul { margin:16px 0 12px; list-style:none; padding:0; border-top:1px solid var(--rule) }
+.downloads li { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 14px; padding:7px 0; border-bottom:1px solid var(--rule) }
+.downloads strong { font-size:15px; font-weight:600 }
+.downloads .links { display:flex; flex-wrap:wrap; gap:2px clamp(14px,3vw,34px); font-size:14px }
+.links a { padding:5px 0; text-decoration:underline; text-underline-offset:3px }
+.downloads a:hover, .downloads summary:hover { text-decoration:underline; text-underline-offset:3px }
+.downloads details .note { max-width:80ch; margin-bottom:5px }
+.downloads + .files { margin-top:clamp(30px,4vw,44px) }
+@media (max-width:740px) {
+  .bundle + .note { max-width:none }
+  .downloads summary { position:static; padding:8px 0 0 }
+  .downloads li { display:block }
+}
 </style>
 </head>
 <body>
@@ -150,6 +168,49 @@ footer p + p { margin-top:4px }
     <figcaption>Colors trace the sheet from one end to the other.</figcaption>
   </figure>
 </header>
+<div class="downloads" id="downloads">
+  <a class="bundle" href="six-box-nets.zip" download>Download the nets <span class="kind">ZIP <b aria-hidden="true">↓</b></span></a>
+  <p class="note">All four outlines, with printable vector PDFs and exact grid coordinates.</p>
+  <details>
+    <summary>Individual files</summary>
+    <ul>
+      <li>
+        <strong>5,032 · Joined runs</strong>
+        <span class="links">
+          <a href="nets/5032-joined-runs.pdf" aria-label="5,032 · Joined runs, printable PDF" download>Print PDF</a>
+          <a href="nets/5032-joined-runs-boundary.csv" aria-label="5,032 · Joined runs, boundary CSV" download>Boundary CSV</a>
+          <a href="nets/5032-joined-runs-squares.csv" aria-label="5,032 · Joined runs, squares CSV" download>Squares CSV</a>
+        </span>
+      </li>
+      <li>
+        <strong>5,038 · Joined runs</strong>
+        <span class="links">
+          <a href="nets/5038-joined-runs.pdf" aria-label="5,038 · Joined runs, printable PDF" download>Print PDF</a>
+          <a href="nets/5038-joined-runs-boundary.csv" aria-label="5,038 · Joined runs, boundary CSV" download>Boundary CSV</a>
+          <a href="nets/5038-joined-runs-squares.csv" aria-label="5,038 · Joined runs, squares CSV" download>Squares CSV</a>
+        </span>
+      </li>
+      <li>
+        <strong>5,038 · Turning tabs</strong>
+        <span class="links">
+          <a href="nets/5038-turning-tabs.pdf" aria-label="5,038 · Turning tabs, printable PDF" download>Print PDF</a>
+          <a href="nets/5038-turning-tabs-boundary.csv" aria-label="5,038 · Turning tabs, boundary CSV" download>Boundary CSV</a>
+          <a href="nets/5038-turning-tabs-squares.csv" aria-label="5,038 · Turning tabs, squares CSV" download>Squares CSV</a>
+        </span>
+      </li>
+      <li>
+        <strong>10,258 · Long strip</strong>
+        <span class="links">
+          <a href="nets/10258-long-strip.pdf" aria-label="10,258 · Long strip, printable PDF" download>Print PDF</a>
+          <a href="nets/10258-long-strip-boundary.csv" aria-label="10,258 · Long strip, boundary CSV" download>Boundary CSV</a>
+          <a href="nets/10258-long-strip-squares.csv" aria-label="10,258 · Long strip, squares CSV" download>Squares CSV</a>
+        </span>
+      </li>
+    </ul>
+    <p class="note">Print at 100% on landscape Letter or A4 for a 3 mm grid. Each boundary CSV traces the outline in order. Each squares CSV lists the lower left corner of every unit square.</p>
+    <p class="links"><a href="nets/README.txt">Printing and coordinate guide</a><a href="nets/SHA256SUMS" download>Checksums</a></p>
+  </details>
+</div>
 <div class="files">
   <section aria-labelledby="papers">
     <h2 id="papers">Papers</h2>
